@@ -28,10 +28,10 @@ export const homeyCallback = async <T>(
   })
 
 /**
- * `DELETE` against the app's own API surface.
+ * `DELETE` against the app's own API surface, settled once the handler
+ * completed.
  * @param homey - The settings SDK handle.
  * @param path - The declared route, method-matched by the app's manifest.
- * @returns Resolves once the handler completed.
  * @category Settings
  */
 export const homeyApiDelete = async (
