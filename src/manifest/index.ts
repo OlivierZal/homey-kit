@@ -121,7 +121,8 @@ export interface LoginSetting extends PairSetting {
  */
 export interface ManifestDriver {
   /**
-   * The driver id.
+   * The id the manifest declares for the driver, copied onto each of
+   * its settings as `driverId`.
    */
   readonly id: string
   /**
@@ -388,8 +389,8 @@ export const getDriverSettings = (
   driver: ManifestDriver,
   language: string,
 ): DriverSetting[] => {
-  const { id: driverId, name, settings } = driver
-  return flattenSettings(settings ?? [], {
+  const { id: driverId, name, settings = [] } = driver
+  return flattenSettings(settings, {
     driverId,
     driverLabel: localize(name, language),
     language,

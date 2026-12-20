@@ -197,7 +197,8 @@ const scanTemplateChar = (scan: TemplateScan, char: string): void => {
 
 const toTemplateChunks = (template: string): string[] => {
   const scan: TemplateScan = { chunks: [], depth: 0, literal: '' }
-  for (const char of template.replaceAll('${', '\u{1}')) {
+  const folded = template.replaceAll('${', () => HOLE)
+  for (const char of folded) {
     scanTemplateChar(scan, char)
   }
   scan.chunks.push(scan.literal)
