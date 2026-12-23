@@ -10,6 +10,8 @@ import { type Config, defineConfig } from 'eslint/config'
 // under a node-only subpath (`node/`, `manifest/`, `testing/`), never
 // the root barrel. The floor itself comes from the shared fragment the
 // Homey preset applies, so it cannot drift from what the apps enforce.
+// `tests/unit/webview-floor.test.ts` holds this list to the published
+// entries and to every module they take a value from.
 const WEBVIEW_FLOOR_FILES = [
   'src/*.ts',
   'src/dom/**/*.ts',

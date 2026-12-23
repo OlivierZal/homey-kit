@@ -232,10 +232,19 @@ go-to-definition land on real source.
   (`getErrorMessage` sits in com.melcloud's shipped settings bundle,
   measured 2026-08 by metafile after it had escaped the narrower
   perimeter). A module that needs node-only freedom belongs under a
-  node-only subpath, never the root barrel. esbuild lowers syntax
-  only, and the worst engine is not hypothetical: the Homey mobile
-  app's iOS 16.4 App Store minimum (read 2026-08-11) is what derives
-  the es2023 ceiling.
+  node-only subpath, never the root barrel. The suite holds the
+  perimeter (`tests/unit/webview-floor.test.ts`), on what the lint
+  itself says it floors: every published entry is on the floor or
+  named there as node-only (`./manifest`, `./node`, `./testing`,
+  `./types`), and no floor file takes a VALUE from a module of this
+  repository off the floor, by an import, a re-export or a dynamic
+  import. An `import type` or `export type` declaration erases and is
+  free; an inline `type` specifier is not, its statement stays. A
+  package is not followed, being its own repository's to floor. The
+  test loads the lint's config, so it needs the install floor like
+  the lint does. esbuild lowers syntax only, and the worst engine is
+  not hypothetical: the Homey mobile app's iOS 16.4 App Store minimum
+  (read 2026-08-11) is what derives the es2023 ceiling.
   Composed from the configs preset's `webviewFloorBlock` — never
   re-derive it by hand: the hand copy this repo once carried had
   drifted in BOTH directions (missed `matchAll`, false-positived
@@ -410,8 +419,13 @@ fenced FIRST for that reason.
   (`WEBVIEW_FLOOR_FILES` in `eslint.config.ts`): each app names the kit
   modules its bundles emit instead (2026-12-23), so one that joins a
   page fails that app's suite and is read against that list by whoever
-  adds it there. A module moved out of the list while a page still
-  holds it is seen by no suite: the list changes with that in mind.
+  adds it there. This repository holds the other half (Runtime
+  floors): each published entry is on the floor or named node-only,
+  and a floor file takes a value from floor files alone, so what a
+  floored entry reaches is floored too. An entry renamed node-only
+  here while a page still holds it is seen by no suite, the apps'
+  lists naming modules and not floors: that name changes with them in
+  mind.
 - `findLocaleDrift` holds an app's generated `locales/*.json` to
   `.homeycompose/locales/*.json`, texts and wordings. The reason is the
   CLI's `_composeLocales` (read in homey 4.6.3, 2026-11-23): it loads
