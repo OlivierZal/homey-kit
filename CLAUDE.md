@@ -401,11 +401,17 @@ fenced FIRST for that reason.
   the surface's handler union typechecks only when every handler is
   callable. The webview-floor closure is NOT a kit kernel any more:
   since 6.0.0 each app asks its bundler — esbuild's metafile over the
-  real entry points, `node_modules` excluded — which files its webview
-  bundles emit, and holds every input against the floor globs it
-  declares once in `scripts/webview-perimeter.mts` (shared by the
-  bundler, the lint and the suite). The bundler's own answer replaced
-  the text walk the kit used to ship.
+  real entry points — which files its webview bundles emit, and holds
+  every input of its own against the floor globs it declares once in
+  `scripts/webview-perimeter.mts` (shared by the bundler, the lint and
+  the suite). The bundler's own answer replaced the text walk the kit
+  used to ship. What a bundle takes from THIS package an app can hold
+  to nothing, the floor list being this repository's
+  (`WEBVIEW_FLOOR_FILES` in `eslint.config.ts`): each app names the kit
+  modules its bundles emit instead (2026-12-23), so one that joins a
+  page fails that app's suite and is read against that list by whoever
+  adds it there. A module moved out of the list while a page still
+  holds it is seen by no suite: the list changes with that in mind.
 - `findLocaleDrift` holds an app's generated `locales/*.json` to
   `.homeycompose/locales/*.json`, texts and wordings. The reason is the
   CLI's `_composeLocales` (read in homey 4.6.3, 2026-11-23): it loads
