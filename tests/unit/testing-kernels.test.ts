@@ -17,6 +17,12 @@ const CLEAN_SURFACE = {
   sourceDirs: [fixturePath('sources')],
 }
 
+// The template path the fixture calls, as a finding quotes it: verbatim,
+// its placeholder unresolved.
+/* eslint-disable-next-line no-template-curly-in-string -- a finding names
+   the template as the source writes it */
+const TEMPLATE_PATH = '/thing/${id}/tag'
+
 const CLEAN_CONTRACT_SURFACE = {
   api: { getThing: (): void => undefined, updateThing: (): void => undefined },
   config: {
@@ -85,12 +91,7 @@ describe('route-guard findings', () => {
       manifest: fixturePath('manifest-missing-route.json'),
     })
 
-    expect(findings.undeclaredPaths).toStrictEqual([
-      '/thing',
-      /* eslint-disable-next-line no-template-curly-in-string -- the finding
-         names the template verbatim */
-      '/thing/${id}/tag',
-    ])
+    expect(findings.undeclaredPaths).toStrictEqual(['/thing', TEMPLATE_PATH])
     expect(findings.undeclaredMethodCalls).toStrictEqual([
       'GET /thing',
       'DELETE /thing',
@@ -104,9 +105,7 @@ describe('route-guard findings', () => {
     })
 
     expect(findings.undeclaredTemplateCalls).toStrictEqual([
-      /* eslint-disable-next-line no-template-curly-in-string -- the finding
-         names the template verbatim */
-      'POST /thing/${id}/tag',
+      `POST ${TEMPLATE_PATH}`,
     ])
   })
 

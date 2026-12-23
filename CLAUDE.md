@@ -435,8 +435,8 @@ fenced FIRST for that reason.
   refuses, and no consumer reaches such a default — each app keeps its
   `prefixKey`/`settingKey` narrowing, with its boundary comment, beside
   its own settings type. A default nothing reaches is the kind of branch
-  the 100 % bar rejects (see `parseFormValue` below for the one such
-  branch the contract keeps until the next major).
+  the 100 % bar rejects (`parseFormValue`, below, carried the one such
+  branch the contract kept, until 6.0.0 removed it).
 - `./manifest` reads the platform's shapes, stated structurally and only
   as far as it reads them (9.0.0): a group is what holds `children` —
   required by Homey's schema, so the type-less, children-less group the
