@@ -69,7 +69,11 @@ Three habits follow:
   minimum (App Store, 2026-08-11) — a separate, lower ceiling the lint
   enforces on exactly those paths (`WEBVIEW_FLOOR_FILES` in
   [`eslint.config.ts`](eslint.config.ts); the doctrine is under
-  "Runtime floors" in [`CLAUDE.md`](CLAUDE.md)). Raising one floor never
+  "Runtime floors" in [`CLAUDE.md`](CLAUDE.md)).
+  `tests/unit/webview-floor.test.ts` holds both ends: every published
+  subpath is on those paths or named there as node-only, and a module
+  on them takes a value from this repository only through another
+  module on them (an `import type` is free). Raising one floor never
   raises the other; conflating them has already caused a production
   incident.
 - **A change to a shared primitive is a release plus three adoptions.**
