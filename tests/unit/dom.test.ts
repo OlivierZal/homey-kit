@@ -309,7 +309,7 @@ describe(parseFormValue, () => {
 
   // By value, not by control: a select's numeric option id reads as a
   // number — the coercion a consumer's dropdown ids must be classified
-  // against (see CLAUDE.md).
+  // against (`.claude/rules/webview.md`).
   it('should read a finite numeric string as a number, from a select too', () => {
     const select = createSelect('speed', [{ id: '42', label: 'Fast' }])
     select.value = '42'

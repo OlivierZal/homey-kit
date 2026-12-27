@@ -60,7 +60,9 @@ Three habits follow:
   a deliberate property: an optional peer still lands in a consumer's
   production tree, and a measured regression once shipped a whole test
   framework and its bundlers to the device that way (the measured
-  figures live in [`CLAUDE.md`](CLAUDE.md), and only there).
+  figures live in
+  [`.claude/decisions/tooling.md`](.claude/decisions/tooling.md), and only
+  there).
 - **Two runtimes, two floors.** Node-side code follows `engines.node`.
   The `./dom`, `./settings`, `./webview` and `./widget` subpaths, plus
   every flat root module (the root barrel is cross-surface by contract,
@@ -68,8 +70,8 @@ Three habits follow:
   is **es2023**, derived from the Homey mobile app's own iOS 16.4
   minimum (App Store, 2026-08-11) — a separate, lower ceiling the lint
   enforces on exactly those paths (`WEBVIEW_FLOOR_FILES` in
-  [`eslint.config.ts`](eslint.config.ts); the doctrine is under
-  "Runtime floors" in [`CLAUDE.md`](CLAUDE.md)).
+  [`eslint.config.ts`](eslint.config.ts); the doctrine is
+  [`.claude/rules/runtime-floors.md`](.claude/rules/runtime-floors.md)).
   `tests/unit/webview-floor.test.ts` holds both ends: every published
   subpath is on those paths or named there as node-only, and a module
   on them takes a value from this repository only through another
@@ -91,8 +93,9 @@ Three habits follow:
 - **Companion docs are part of done.** A pull request that changes
   behaviour, the exported surface, a requirement or a process updates the
   affected companion files — [`README.md`](README.md),
-  [`CLAUDE.md`](CLAUDE.md), this file, [`SECURITY.md`](SECURITY.md) — in
-  the same pull request, never in a later sweep.
+  [`CLAUDE.md`](CLAUDE.md) and the rules and decisions under `.claude/`,
+  this file, [`SECURITY.md`](SECURITY.md) — in the same pull request,
+  never in a later sweep.
 - Breaking changes: call them out explicitly in the description.
 
 ## Releases and the changelog
