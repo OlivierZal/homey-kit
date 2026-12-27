@@ -23,8 +23,8 @@ day. When the two disagree, the rule is right and this file is history.
   (`WEBVIEW_FLOOR_FILES` in `eslint.config.ts`): each app names the kit
   modules its bundles emit instead (2026-12-23), so one that joins a
   page fails that app's suite and is read against that list by whoever
-  adds it there. This repository holds the other half (Runtime
-  floors): each published entry is on the floor or named node-only,
+  adds it there. This repository holds the other half
+  (`runtime-floors.md`): each published entry is on the floor or named node-only,
   and a floor file takes a value from floor files alone, so what a
   floored entry reaches is floored too. An entry renamed node-only
   here while a page still holds it is seen by no suite, the apps'
