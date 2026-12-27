@@ -36,7 +36,12 @@ The record is `.claude/decisions/workflows.md`.
 
 - The two Homey reusables reach `.github/actions/setup-node-and-install`
   through `$/`, so that action stays here.
-- The other workflows are stubs over configs' reusables, pinned at the
+- `homey-build-link.yml` runs the build-link reusable for real, behind a
+  stand-in for the publish job, on every pull request that touches either
+  of the two. A static read cannot prove a log read while its own run is
+  still going.
+- Those five apart (the three reusables, that rehearsal and the floor
+  watch), every workflow is a stub over configs' reusables, pinned at the
   version of the npm pin. After a move of `docs.yml` or `publish.yml`,
   dispatch `docs.yml` with `dry-run: true` and watch the build half before
   the next release.
