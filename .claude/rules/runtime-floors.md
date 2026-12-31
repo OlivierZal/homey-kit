@@ -36,4 +36,5 @@ The record is `.claude/decisions/runtime-floors.md`.
   dependency asks for. No list of banned APIs goes with it: the coverage
   bar runs every line under that Node in the CI.
 - A node-only module takes the `v` flag, the family's default.
-- `src/testing` runs on a developer's Node and answers to neither floor.
+- `src/testing` never reaches a device. It still runs in the CI of the apps,
+  on 22.20 too: nothing newer than that Node, though one develops on 26.

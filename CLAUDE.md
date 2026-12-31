@@ -8,7 +8,7 @@ release tag as the version comment.
 
 ESM only. The code runs in two places: on the Homey, Node 22.20 or later
 (`engines`), and in the web pages of the phone app. `.nvmrc` names a newer
-Node, the one the tooling needs.
+Node, the one to develop on.
 
 ## Commands
 

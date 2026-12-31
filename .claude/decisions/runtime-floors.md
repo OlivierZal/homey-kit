@@ -47,4 +47,6 @@ day. When the two disagree, the rule is right and this file is history.
   never a second overlay.
 - `src/testing` is dev-only (runs on the developer's Node) and exempt
   from both floors — which is why its extractors may build `v`-flag
-  regexes.
+  regexes. Since 2026-12-31 the developer's Node is 26, the Homey's no
+  more, and the exemption no longer reaches past the CI: the apps run
+  this code on 22.20, so it uses nothing newer than that Node.

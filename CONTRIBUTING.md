@@ -5,12 +5,12 @@ workflow expected before opening a pull request.
 
 ## Prerequisites
 
-- Node.js as [`.nvmrc`](.nvmrc) names it — 22.23.0, the install floor
-  of the tooling tree (derived in `@olivierzal/configs`, re-derived
-  there when the tree moves). `engines.node` in
+- Node.js from [`.nvmrc`](.nvmrc) — currently `26` (`nvm use` /
+  `fnm use` pick it up). `engines.node` in
   [`package.json`](package.json) states a different, lower number on
   purpose: `>=22.20.0`, the floor **measured on the device fleet** that
-  the published output runs under
+  the published output runs under. Your own Node will not catch an API
+  that Node 22 lacks: the CI's Node 22 leg does
 - npm 10+
 - A GitHub personal access token with the `read:packages` scope, exported
   as `NODE_AUTH_TOKEN` — [`.npmrc`](.npmrc) reads that variable to fetch
