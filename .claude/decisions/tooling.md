@@ -20,6 +20,11 @@ re-derived there when the tree moves, never nudged by hand here. A
 fresh clone needs the install floor; the device needs the device floor;
 neither line is the other.
 
+`.nvmrc` stopped naming a floor on 2026-12-31: it is the Node to develop
+on, 26, decided in configs, whose record on dependencies has the reasons
+and the measures. `engines` did not move, and `dist` comes out the same to
+the byte on 22.24.0 and on 26.15.1.
+
 ## Commands
 
 Run the FULL suite before any push; check real exit codes:
